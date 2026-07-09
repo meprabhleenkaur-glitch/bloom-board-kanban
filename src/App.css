@@ -1,3 +1,5 @@
+/* ---------- Layout ---------- */
+
 .app-container {
   display: flex;
   min-height: 100vh;
@@ -12,6 +14,7 @@
   gap: 28px;
 }
 
+/* ---------- Sidebar ---------- */
 
 .sidebar {
   width: 220px;
@@ -87,6 +90,7 @@
   text-align: center;
 }
 
+/* ---------- Header ---------- */
 
 .header {
   display: flex;
@@ -152,6 +156,7 @@
   box-shadow: 0 12px 22px rgba(183, 167, 248, 0.45);
 }
 
+/* ---------- Board & Columns ---------- */
 
 .board {
   display: flex;
@@ -218,6 +223,7 @@
   padding: 30px 0;
 }
 
+/* ---------- Task Card ---------- */
 
 .task-card {
   background-color: #ffffff;
@@ -332,6 +338,7 @@
   color: #ffffff;
 }
 
+/* ---------- Inline Edit Box ---------- */
 
 .edit-box {
   display: flex;
@@ -380,6 +387,7 @@
   opacity: 0.9;
 }
 
+/* ---------- Add Task Modal ---------- */
 
 .modal-overlay {
   position: fixed;
@@ -462,6 +470,7 @@
   transform: translateY(-2px);
 }
 
+/* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
   .app-container {
@@ -470,15 +479,31 @@
 
   .sidebar {
     width: 100%;
-    border-radius: 0 0 28px 28px;
+    border-radius: 0 0 24px 24px;
     flex-direction: row;
     align-items: center;
-    padding: 18px 20px;
+    justify-content: space-between;
+    padding: 14px 20px;
+    box-shadow: 0 6px 20px rgba(183, 167, 248, 0.12);
+  }
+
+  .logo-box {
+    margin-bottom: 0;
   }
 
   .nav-list {
     flex-direction: row;
-    gap: 6px;
+    gap: 4px;
+    flex: none;
+  }
+
+  .nav-item {
+    padding: 10px 12px;
+  }
+
+  /* hide text labels on small screens, keep icons only so nothing crowds or wraps */
+  .nav-item span:last-child {
+    display: none;
   }
 
   .sidebar-footer {
@@ -486,10 +511,70 @@
   }
 
   .main-area {
-    padding: 24px 20px;
+    padding: 20px 16px;
+    gap: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .header-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .add-task-btn {
+    width: 100%;
+    text-align: center;
   }
 
   .board {
     flex-direction: column;
+    gap: 18px;
+  }
+
+  .column {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .greeting {
+    font-size: 19px;
+  }
+
+  .header-date {
+    font-size: 12px;
+  }
+
+  .task-card {
+    padding: 14px 14px 12px;
+  }
+
+  .task-title {
+    font-size: 14px;
+  }
+
+  .move-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .add-task-box {
+    padding: 22px 20px;
+    width: 92%;
+  }
+
+  .column {
+    padding: 16px;
   }
 }
